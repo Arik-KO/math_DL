@@ -1,4 +1,5 @@
-\# Mathematics for Deep Learning
+# Mathematics for Deep Learning
 
-\*\*For: Math concepts understanding and verification through code implementation
+- This repo contains implementation of relevant math topics for deep learning.
+- Many simple and complex mathematical logics are implemented and verified here for my own understanding.
 
