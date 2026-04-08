@@ -1,14 +1,15 @@
 import torch
-DEVICE = 'cuda' if torch.cuda.is_available else 'cpu'
+import math
+DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-def edge_detection_conv(image_matrix : torch.Tensor, kernel_mat : torch.Tensor, s:int, p:int) -> torch.Tensor:
+def valid_convolution(image_matrix : torch.Tensor, kernel_mat : torch.Tensor, s:int, p:int) -> torch.Tensor:
     h, w = image_matrix.shape
     k = kernel_mat.shape[-1]
 
     row = 0
     col = 0
     conv_matrix = torch.zeros(
-        int( (h - k+ (2*p))/s) + 1, int( (w - k + (2*p))/s) + 1, dtype = torch.float32, device = DEVICE
+        math.floor( (h - k+ (2*p))/s) + 1, math.floor( (w - k + (2*p))/s) + 1, dtype = torch.float32, device = DEVICE
     )
 
     while True:
